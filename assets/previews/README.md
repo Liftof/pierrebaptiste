@@ -4,7 +4,7 @@ The homepage, About, Projects, and Writing index share `assets/link-previews.js`
 and `assets/link-previews.css`. Destination matching ignores query strings and
 trailing slashes. Existing links and navigation keep their native behaviour.
 
-The cards use real desktop captures for ten websites, the original Modular
+The cards use real desktop captures of websites, the original Modular
 Systems album cover, and original SVG compositions for the seven essays,
 LittleTodo, reddit-scout, FakeMRR, navigation, and contact links. Election Lab
 uses the capture of Labo Paris, the application from which its public template
@@ -21,7 +21,7 @@ and stay within the viewport. Touch scrolling and one-tap navigation are native.
 CSS and every animated SVG honour `prefers-reduced-motion`.
 
 To check the feature, serve the repository with `python3 -m http.server 4175`
-and open `/scripts/check-link-previews.html`. The browser checks all 33 homepage
+and open `/scripts/check-link-previews.html`. The browser checks homepage
 links, lazy loading, fast switching, keyboard dismissal, a 390px viewport,
 hover intent, re-entry, hoverable cards, scrolling, and touch behaviour. Desktop
 and touch checks were run in Chrome. `node scripts/build-preview.cjs` also

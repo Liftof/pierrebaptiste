@@ -8,6 +8,7 @@
     ['retine.io', 'Rétine', 'A new perspective on opinion', 'retine.webp', 'lilac', [18, 8, 5, .96]],
     ['jetevois.fr', 'Je te vois', 'Making sense of data', 'jetevois.webp', 'coral', [-22, 0, -3, .97]],
     ['lesdecryptages.fr', 'Les Décryptages', 'Contextualiser, analyser, expliquer', 'lesdecryptages.webp', 'mint', [0, 24, 4, .95]],
+    ['galacerveau.com', 'Gala pour le cerveau', 'A charity auction for the Institut du Cerveau', 'galacerveau.jpg', 'lilac', [0, 24, -4, .95]],
     ['petitparis.app', 'Petit Paris', 'A little Paris to get lost in', 'petitparis.webp', 'butter', [6, 26, -6, .91]],
     ['presidoscope-2027.vercel.app', 'Présidoscope 2027', 'The presidential race, in perspective', 'presidoscope.webp', 'coral', [20, 12, 3, .95]],
     ['thepalette.app', 'Palette', 'Your brand, ready for your agents', 'palette.webp', 'butter', [-16, 20, -4, .93]],
