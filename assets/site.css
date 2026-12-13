@@ -29,6 +29,9 @@
     .socials a { width: 34px; height: 36px; display: inline-flex; align-items: center; justify-content: center; opacity: .88; }
     .socials a:hover { opacity: 1; }
     .socials svg { width: 17px; height: 17px; fill: currentColor; }
+    footer .site-credit { display: flex; align-items: center; gap: 5px; width: fit-content; min-height: 28px; margin-top: 5px; font-size: 13px; color: var(--muted); text-decoration: none; }
+    footer .site-credit strong { font-weight: 500; color: var(--white); }
+    footer .site-credit:hover strong, footer .site-credit:focus-visible strong { text-decoration: underline; text-underline-offset: .21em; }
     #mesure-audience { margin-top: 5px; font-size: 12px; color: var(--muted); }
     #mesure-audience summary { width: fit-content; padding: 8px 0; cursor: pointer; list-style: none; }
     #mesure-audience summary::-webkit-details-marker { display: none; }
