@@ -13,29 +13,27 @@
     a:hover { text-decoration-color: #fff; }
     a:focus-visible, summary:focus-visible, button:focus-visible { outline: 2px solid var(--white); outline-offset: 6px; border-radius: 2px; }
     ::selection { color: var(--blue); background: var(--white); }
-    .explore { margin-top: 29px; }
-    details { border: 0; }
-    details + details { margin-top: 3px; }
-    summary { min-height: 49px; padding: 12px 0; list-style: none; display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; line-height: 24px; user-select: none; }
-    summary::-webkit-details-marker { display: none; }
-    .count { color: var(--muted); font-size: 12px; }
-    .toggle { margin-left: auto; font-size: 20px; font-weight: 400; line-height: 20px; transition: transform .2s ease; }
-    details[open] .toggle { transform: rotate(45deg); }
-    .detail-content { padding: 7px 0 23px; }
+    #writing { scroll-margin-top: 30px; }
+    #writing li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; }
+    #writing li a { justify-self: start; }
+    #writing time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
     .link-list { margin: 0; padding: 0; list-style: none; }
     .link-list li { font-size: 14px; line-height: 1.6; margin: 0 0 14px; text-wrap: pretty; }
     .link-list li:last-child { margin-bottom: 0; }
-    .role { color: var(--muted); white-space: nowrap; }
-    h3 { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 26px 0 14px; }
     footer { margin-top: 29px; font-size: 14px; line-height: 1.65; }
     footer a { text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    .email { display: inline-block; margin-bottom: 4px; overflow-wrap: anywhere; }
-    .socials { display: flex; gap: 4px; align-items: center; margin-left: -7px; margin-top: 3px; }
+    .contact-links { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 20px; }
+    .email { overflow-wrap: anywhere; }
+    .socials { display: flex; gap: 4px; align-items: center; margin-left: -7px; }
     .socials a { width: 34px; height: 36px; display: inline-flex; align-items: center; justify-content: center; opacity: .88; }
     .socials a:hover { opacity: 1; }
     .socials svg { width: 17px; height: 17px; fill: currentColor; }
-    .location { display: block; color: var(--muted); margin-top: 15px; }
+    #mesure-audience { margin-top: 5px; font-size: 12px; color: var(--muted); }
+    #mesure-audience summary { width: fit-content; padding: 8px 0; cursor: pointer; list-style: none; }
+    #mesure-audience summary::-webkit-details-marker { display: none; }
+    #mesure-audience summary:hover, #mesure-audience a { text-decoration: underline; text-underline-offset: .21em; }
+    #mesure-audience p { font-size: 14px; color: var(--white); }
     .garden { height: var(--garden-height); flex-shrink: 0; position: relative; margin-top: auto; background-image: url(/assets/cobalt-garden/garden-v2.webp), linear-gradient(to top, #382416 0 20px, transparent 20px); background-position: center bottom; background-size: auto 100%, 100% 100%; background-repeat: repeat-x, no-repeat; }
     .garden[data-rendered] { background-image: linear-gradient(to top, #382416 0 20px, transparent 20px); }
     .garden canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -45,7 +43,7 @@
     .garden-motion svg { width: 11px; height: 11px; fill: currentColor; }
     .garden-motion .play, .garden-motion[data-paused="true"] .pause, .garden [hidden] { display: none; }
     .garden-motion[data-paused="true"] .play { display: block; }
-    @media (max-width: 700px) { main { padding: 34px 28px 55px; } .intro { display: block; } h1 { margin-bottom: 25px; } h1 span { display: inline; } h1 span + span::before { content: ' '; } .copy { max-width: 446px; } p { margin-bottom: 17px; } .explore { margin-top: 26px; } footer { margin-top: 27px; } }
+    @media (max-width: 700px) { main { padding: 34px 28px 55px; } .intro { display: block; } h1 { margin-bottom: 25px; } h1 span { display: inline; } h1 span + span::before { content: ' '; } .copy { max-width: 446px; } p { margin-bottom: 17px; } footer { margin-top: 27px; } }
     @media (max-width: 360px) { main { padding-inline: 22px; } body { font-size: 15px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } .garden[data-rendered] { background-image: url(/assets/cobalt-garden/garden-v2.webp), linear-gradient(to top, #382416 0 20px, transparent 20px); } .garden canvas, .garden-motion { display: none; } }
 
@@ -55,7 +53,6 @@
     .site-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 20px; font-size: 13px; line-height: 1.6; color: var(--muted); }
     .site-nav a { display: inline-flex; align-items: center; min-height: 28px; text-decoration: none; }
     .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--white); text-decoration: underline; }
-    summary h2 { display: flex; flex: 1; align-items: center; gap: 8px; margin: 0; font: inherit; }
     .section-index { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
     .page-title { font-size: 16px; line-height: 1.55; margin: 0 0 20px; }
     .page-lede { margin-bottom: 28px; }

@@ -11,9 +11,10 @@ iframe.onload=async()=>{
   await pause(350);
   const card=d.querySelector('.link-preview');
   check('No preview image is fetched before interaction',!!card&&!card.querySelector('img')&&!card.hasAttribute('data-open'));
-  const all=[...d.querySelectorAll('.copy a[href],.site-nav a[href]')];
-  for(const details of d.querySelectorAll('details'))details.open=true;
-  await pause(150);
+  const links=doc=>[...doc.querySelectorAll('.copy a[href],.identity-rail a[href]')].filter(a=>!a.closest('#mesure-audience'));
+  const all=links(d);
+  check('Home links directly to the three latest essays',d.querySelectorAll('#writing li a[href^="/writing/"]').length===3);
+  check('No project directory on the homepage',!d.querySelector('a[href^="/projects/"]'));
   const odace=all.find(a=>a.hostname==='odace.com');
   odace.focus();await pause(450);
   check('Keyboard focus displays the real Odace capture',card.hasAttribute('data-open')&&card.querySelector('img')?.src.endsWith('/odace.webp'));
@@ -21,10 +22,24 @@ iframe.onload=async()=>{
   check('Desktop card fits inside the viewport',rect.left>=0&&rect.right<=w.innerWidth&&rect.top>=0&&rect.bottom<=w.innerHeight);
   d.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}));await pause(20);
   check('Escape dismisses without moving keyboard focus',!card.hasAttribute('data-open')&&d.activeElement===odace);
-  const retine=all.find(a=>a.hostname==='retine.io'),jtv=all.find(a=>a.hostname==='jetevois.fr');
-  retine.focus();jtv.focus();await pause(450);
-  check('Rapid link changes cannot show an old image',card.querySelector('img')?.src.endsWith('/jetevois.webp')&&card.querySelector('.link-preview__title').textContent==='Je te vois');
-  let count=0;for(const link of all){link.focus();await pause(140);check('Artwork loads for '+(link.textContent.trim()||link.getAttribute('aria-label')),card.hasAttribute('data-open')&&!!card.querySelector('img')?.naturalWidth);count++;}
+  const piboum=all.find(a=>a.href==='https://piboum.com/');
+  all.find(a=>a.pathname==='/about/').focus();piboum.focus();await pause(450);
+  check('Rapid switching shows the original PIBOUM artwork',card.querySelector('img')?.src.endsWith('/piboum.jpg')&&card.querySelector('img').naturalWidth===1200&&card.querySelector('.link-preview__title').textContent==='PIBOUM');
+  let count=0;
+  async function checkLinks(doc){
+   const preview=doc.querySelector('.link-preview');
+   for(const link of links(doc)){
+    link.focus();await pause(160);
+    check('Artwork loads for '+(link.textContent.trim()||link.getAttribute('aria-label')),preview.hasAttribute('data-open')&&!!preview.querySelector('img')?.naturalWidth);
+    count++;
+   }
+  }
+  await checkLinks(d);
+  const privacy=d.querySelector('#mesure-audience');
+  privacy.open=true;await pause(80);
+  d.querySelector('#audience-opt-out').focus();await pause(180);
+  check('Privacy controls stay clear of previews',!card.hasAttribute('data-open'));
+  privacy.open=false;
   iframe.style.width='390px';await pause(120);
   const human=all.find(a=>a.pathname==='/writing/pour-un-humanisme-technophile/');
   human.focus();await pause(200);
@@ -44,8 +59,17 @@ iframe.onload=async()=>{
   }else{
    odace.dispatchEvent(new w.PointerEvent('pointerover',{bubbles:true,pointerType:'touch'}));await pause(180);check('Touch retains direct navigation without preview',!card.hasAttribute('data-open'));
   }
-  for(const details of d.querySelectorAll('details'))details.open=false;
-  await pause(60);w.scrollTo(0,0);odace.focus();await pause(250);
+  const essays=[...d.querySelectorAll('#writing li a')].map(a=>a.pathname);
+  for(const path of ['/about/','/writing/']){
+   await new Promise(resolve=>{iframe.onload=resolve;iframe.src=path;});
+   const doc=iframe.contentDocument;
+   check(path+' no longer points to the project directory',!doc.querySelector('a[href^="/projects/"]'));
+   if(path==='/writing/'){
+    const archive=[...doc.querySelectorAll('.writing-list li a')];
+    check('The three home links match the latest essays in the full archive',archive.length>=7&&essays.every((url,i)=>url===archive[i].pathname));
+   }else check('About links to PIBOUM',!!doc.querySelector('a[href="https://piboum.com/"]'));
+   await checkLinks(doc);
+  }
   document.querySelector('#status').textContent='All '+results.children.length+' checks passed · '+count+' links verified';
  }catch(error){document.querySelector('#status').textContent='FAILED · '+error.message;}
 };

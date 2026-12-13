@@ -5,22 +5,12 @@
   // Assets stay local: hovering never visits or embeds the destination.
   const entries = [
     ['odace.com', 'Odace', 'Social media & creative agency', 'odace.webp', 'butter', [-12, 18, -5, .94]],
+    ['piboum.com', 'PIBOUM', 'My web studio in Paris', 'piboum.jpg', 'butter', [18, 18, 4, .94]],
     ['retine.io', 'Rétine', 'A new perspective on opinion', 'retine.webp', 'lilac', [18, 8, 5, .96]],
     ['jetevois.fr', 'Je te vois', 'Making sense of data', 'jetevois.webp', 'coral', [-22, 0, -3, .97]],
     ['lesdecryptages.fr', 'Les Décryptages', 'Contextualiser, analyser, expliquer', 'lesdecryptages.webp', 'mint', [0, 24, 4, .95]],
-    ['galacerveau.com', 'Gala pour le cerveau', 'A charity auction for the Institut du Cerveau', 'galacerveau.jpg', 'lilac', [0, 24, -4, .95]],
-    ['petitparis.app', 'Petit Paris', 'A little Paris to get lost in', 'petitparis.webp', 'butter', [6, 26, -6, .91]],
-    ['presidoscope-2027.vercel.app', 'Présidoscope 2027', 'The presidential race, in perspective', 'presidoscope.webp', 'coral', [20, 12, 3, .95]],
-    ['thepalette.app', 'Palette', 'Your brand, ready for your agents', 'palette.webp', 'butter', [-16, 20, -4, .93]],
-    ['quiquoicomment.com', 'Qui Quoi Comment ?', 'Who is running, and for what?', 'quiquoicomment.webp', 'mint', [22, -6, 5, .96]],
-    ['labo-paris.com', 'Labo Paris', 'Political programs under the microscope', 'labo-paris.webp', 'lilac', [-20, 12, -2, .95]],
-    ['jaimele19.com', 'J’aime le 19', 'One arrondissement, endless stories', 'jaimele19.webp', 'coral', [12, 24, 6, .94]],
-    ['fake-mrr.com', 'FakeMRR', 'Unverified revenues. Trust me bro.', 'fake-mrr.svg', 'mint', [-6, 26, -5, .92]],
     ['open.spotify.com/album/4m0HgHpftLHA7HkZP5VTHx', 'Modular Systems', 'An album by Pierre-Baptiste Borges', 'modular-systems.webp', 'lilac', [18, 16, 7, .94]],
     ['music.apple.com/ca/album/modular-systems/1784107627', 'Modular Systems', 'An album by Pierre-Baptiste Borges', 'modular-systems.webp', 'lilac', [-18, 16, -7, .94]],
-    ['github.com/Liftof/littletodo', 'LittleTodo', 'A tiny macOS menu bar companion', 'littletodo.svg', 'butter', [0, 28, -3, .92]],
-    ['github.com/Liftof/reddit-scout', 'reddit-scout', 'Find the right conversation', 'reddit-scout.svg', 'coral', [26, 6, 4, .96]],
-    ['github.com/Liftof/election-lab', 'Election Lab', 'Open-source political program analysis', 'labo-paris.webp', 'mint', [-24, -4, -4, .95]],
     ['/writing/pour-un-humanisme-technophile/', 'Pour un humanisme technophile', 'Technology, with people at its heart · 2026', 'humanisme.svg', 'butter', [-16, 22, -5, .93]],
     ['/writing/attention-sovereignty/', 'Attention Sovereignty', 'Taking back our attention · 2025', 'attention.svg', 'coral', [22, 2, 3, .94]],
     ['/writing/apple-isnt-losing-the-thread/', 'Weaving a New One', 'Following Apple’s thread · 2025', 'weaving.svg', 'mint', [-24, 10, -6, .96]],
@@ -28,7 +18,6 @@
     ['/writing/quest-ce-que-la-qualite/', 'Qu’est-ce que la qualité ?', 'Giving shape to the ineffable · 2024', 'qualite.svg', 'butter', [0, 26, -7, .90]],
     ['/writing/founder-mode/', 'Founder mode', 'Building with intention · 2024', 'founder.svg', 'coral', [-20, 26, -3, .94]],
     ['/writing/the-great-shift/', 'The great shift', 'Making room for what comes next · 2024', 'shift.svg', 'mint', [26, 0, 4, .95]],
-    ['/projects/', 'Small internet projects', 'Tools, experiments, and music', 'projects.svg', 'butter', [-12, 22, -4, .94]],
     ['/writing/', 'Writing', 'Thoughts on technology and culture', 'writing.svg', 'coral', [18, 20, 4, .95]],
     ['/about/', 'About Pierre-Baptiste', 'Building, writing, making things', 'about.svg', 'mint', [-18, 18, -5, .94]],
     ['/', 'Pierre-Baptiste Borges', 'A small corner of the internet', 'about.svg', 'butter', [0, 24, 3, .94]],
@@ -79,7 +68,7 @@
 
   function eligible(target) {
     const link = target.closest?.('a[href]');
-    if (!link || !link.closest('.copy, .site-nav, .identity-rail')) return null;
+    if (!link || link.closest('#mesure-audience') || !link.closest('.copy, .site-nav, .identity-rail')) return null;
     return previews.has(keyFor(link.href)) ? link : null;
   }
 
@@ -148,16 +137,17 @@
     try {
       image = await load(entry.file);
     } catch {
-      try { image = await load('projects.svg'); } catch { return; }
+      try { image = await load('about.svg'); } catch { return; }
     }
     // A late response must never reopen a card for a link already left.
     if (ticket !== sequence || active !== link || !link.isConnected) return;
     const artwork = image.cloneNode();
     artwork.alt = '';
-    artwork.width = 640;
-    artwork.height = 400;
+    artwork.width = image.naturalWidth;
+    artwork.height = image.naturalHeight;
     media.replaceChildren(artwork);
     media.dataset.cover = entry.file.startsWith('modular-systems') ? 'album' : 'landscape';
+    media.style.aspectRatio = entry.file === 'piboum.jpg' ? '1200 / 630' : '';
     title.textContent = entry.title;
     subtitle.textContent = entry.subtitle;
     preview.dataset.colour = entry.colour;
